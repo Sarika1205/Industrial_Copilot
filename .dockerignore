@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.chroma
+.state
+data/telemetry/readings.csv
+.env
+tests
+*.md
+!README.md
+
+web/

@@ -1,0 +1,614 @@
+{
+  "run_at": "2026-12-18T17:00:48+00:00",
+  "prompt_version": "2026-12-r6",
+  "chunks_indexed": 1113,
+  "summary": {
+    "questions": 50,
+    "k": 4,
+    "hit@4": 0.96,
+    "mrr": 0.937,
+    "context_fact_recall": 0.86
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "ahu-06-air-handling-unit.md",
+        "ahu-06-air-handling-unit.md",
+        "ahu-06-air-handling-unit.md",
+        "ahu-06-air-handling-unit.md"
+      ]
+    },
+    {
+      "id": "q02",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "ahu-06-air-handling-unit.md",
+        "ahu-06-air-handling-unit.md",
+        "ahu-06-air-handling-unit.md",
+        "electrical-isolation-and-verification.md"
+      ]
+    },
+    {
+      "id": "q03",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "ahu-06-air-handling-unit.md",
+        "ahu-06-air-handling-unit.md",
+        "ahu-06-air-handling-unit.md",
+        "ahu-06-air-handling-unit.md"
+      ]
+    },
+    {
+      "id": "q04",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "bearing-lubrication-practice.md",
+        "bearing-lubrication-practice.md",
+        "thermography-inspection-procedure.md",
+        "bearing-lubrication-practice.md"
+      ]
+    },
+    {
+      "id": "q05",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "bearing-lubrication-practice.md",
+        "bearing-lubrication-practice.md",
+        "bearing-lubrication-practice.md",
+        "bearing-lubrication-practice.md"
+      ]
+    },
+    {
+      "id": "q06",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 0.0,
+      "top": [
+        "bearing-lubrication-practice.md",
+        "bearing-lubrication-practice.md",
+        "bearing-lubrication-practice.md",
+        "bearing-lubrication-practice.md"
+      ]
+    },
+    {
+      "id": "q07",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "blr-01-steam-boiler.md",
+        "blr-01-steam-boiler.md",
+        "blr-01-steam-boiler.md",
+        "blr-01-steam-boiler.md"
+      ]
+    },
+    {
+      "id": "q08",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "blr-01-steam-boiler.md",
+        "blr-01-steam-boiler.md",
+        "blr-01-steam-boiler.md",
+        "blr-01-steam-boiler.md"
+      ]
+    },
+    {
+      "id": "q09",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "blr-01-steam-boiler.md",
+        "blr-01-steam-boiler.md",
+        "blr-01-steam-boiler.md",
+        "blr-01-steam-boiler.md"
+      ]
+    },
+    {
+      "id": "q10",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "chl-02-process-chiller.md",
+        "chl-02-process-chiller.md",
+        "chl-02-process-chiller.md",
+        "compressed-air-system-guide.md"
+      ]
+    },
+    {
+      "id": "q11",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "chl-02-process-chiller.md",
+        "chl-02-process-chiller.md",
+        "chl-02-process-chiller.md",
+        "chl-02-process-chiller.md"
+      ]
+    },
+    {
+      "id": "q12",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "chl-02-process-chiller.md",
+        "chl-02-process-chiller.md",
+        "chl-02-process-chiller.md",
+        "chl-02-process-chiller.md"
+      ]
+    },
+    {
+      "id": "q13",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "cmp-02-screw-compressor.md",
+        "cmp-02-screw-compressor.md",
+        "cmp-02-screw-compressor.md",
+        "thermography-inspection-procedure.md"
+      ]
+    },
+    {
+      "id": "q14",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 0.0,
+      "top": [
+        "cmp-02-screw-compressor.md",
+        "cmp-02-screw-compressor.md",
+        "cmp-02-screw-compressor.md",
+        "plant-energy-control-program.md"
+      ]
+    },
+    {
+      "id": "q15",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "cmp-02-screw-compressor.md",
+        "cmp-02-screw-compressor.md",
+        "cmp-02-screw-compressor.md",
+        "cmp-02-screw-compressor.md"
+      ]
+    },
+    {
+      "id": "q16",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "cnc-05-machining-center.md",
+        "cnc-05-machining-center.md",
+        "cnc-05-machining-center.md",
+        "cnc-05-machining-center.md"
+      ]
+    },
+    {
+      "id": "q17",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "cnc-05-machining-center.md",
+        "cnc-05-machining-center.md",
+        "cnc-05-machining-center.md",
+        "cnc-05-machining-center.md"
+      ]
+    },
+    {
+      "id": "q18",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "cnc-05-machining-center.md",
+        "cnc-05-machining-center.md",
+        "cnc-05-machining-center.md",
+        "electrical-isolation-and-verification.md"
+      ]
+    },
+    {
+      "id": "q19",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "cnv-04-conveyor-drive.md",
+        "cnv-04-conveyor-drive.md",
+        "cnv-04-conveyor-drive.md",
+        "cnv-04-conveyor-drive.md"
+      ]
+    },
+    {
+      "id": "q20",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "cnv-04-conveyor-drive.md",
+        "cnv-04-conveyor-drive.md",
+        "cnv-04-conveyor-drive.md",
+        "plant-energy-control-program.md"
+      ]
+    },
+    {
+      "id": "q21",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "cnv-04-conveyor-drive.md",
+        "cnv-04-conveyor-drive.md",
+        "cnv-04-conveyor-drive.md",
+        "cnv-04-conveyor-drive.md"
+      ]
+    },
+    {
+      "id": "q22",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "compressed-air-system-guide.md",
+        "compressed-air-system-guide.md",
+        "compressed-air-system-guide.md",
+        "compressed-air-system-guide.md"
+      ]
+    },
+    {
+      "id": "q23",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "compressed-air-system-guide.md",
+        "compressed-air-system-guide.md",
+        "compressed-air-system-guide.md",
+        "compressed-air-system-guide.md"
+      ]
+    },
+    {
+      "id": "q24",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "compressed-air-system-guide.md",
+        "compressed-air-system-guide.md",
+        "compressed-air-system-guide.md",
+        "compressed-air-system-guide.md"
+      ]
+    },
+    {
+      "id": "q25",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "confined-space-and-hot-work.md",
+        "confined-space-and-hot-work.md",
+        "confined-space-and-hot-work.md",
+        "confined-space-and-hot-work.md"
+      ]
+    },
+    {
+      "id": "q26",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "confined-space-and-hot-work.md",
+        "confined-space-and-hot-work.md",
+        "confined-space-and-hot-work.md",
+        "confined-space-and-hot-work.md"
+      ]
+    },
+    {
+      "id": "q27",
+      "hit": true,
+      "rr": 0.5,
+      "fact_recall": 1.0,
+      "top": [
+        "hydraulic-systems-safety.md",
+        "confined-space-and-hot-work.md",
+        "hydraulic-systems-safety.md",
+        "compressed-air-system-guide.md"
+      ]
+    },
+    {
+      "id": "q28",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "crn-01-overhead-crane.md",
+        "crn-01-overhead-crane.md",
+        "crn-01-overhead-crane.md",
+        "crn-01-overhead-crane.md"
+      ]
+    },
+    {
+      "id": "q29",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "crn-01-overhead-crane.md",
+        "crn-01-overhead-crane.md",
+        "crn-01-overhead-crane.md",
+        "electrical-isolation-and-verification.md"
+      ]
+    },
+    {
+      "id": "q30",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "crn-01-overhead-crane.md",
+        "crn-01-overhead-crane.md",
+        "crn-01-overhead-crane.md",
+        "crn-01-overhead-crane.md"
+      ]
+    },
+    {
+      "id": "q31",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 0.0,
+      "top": [
+        "electrical-isolation-and-verification.md",
+        "electrical-isolation-and-verification.md",
+        "electrical-isolation-and-verification.md",
+        "electrical-isolation-and-verification.md"
+      ]
+    },
+    {
+      "id": "q32",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "electrical-isolation-and-verification.md",
+        "electrical-isolation-and-verification.md",
+        "electrical-isolation-and-verification.md",
+        "electrical-isolation-and-verification.md"
+      ]
+    },
+    {
+      "id": "q33",
+      "hit": true,
+      "rr": 0.3333333333333333,
+      "fact_recall": 1.0,
+      "top": [
+        "hydraulic-systems-safety.md",
+        "thermography-inspection-procedure.md",
+        "electrical-isolation-and-verification.md",
+        "thermography-inspection-procedure.md"
+      ]
+    },
+    {
+      "id": "q34",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "gen-01-standby-diesel-generator.md",
+        "gen-01-standby-diesel-generator.md",
+        "gen-01-standby-diesel-generator.md",
+        "gen-01-standby-diesel-generator.md"
+      ]
+    },
+    {
+      "id": "q35",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "gen-01-standby-diesel-generator.md",
+        "gen-01-standby-diesel-generator.md",
+        "gen-01-standby-diesel-generator.md",
+        "gen-01-standby-diesel-generator.md"
+      ]
+    },
+    {
+      "id": "q36",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 0.0,
+      "top": [
+        "gen-01-standby-diesel-generator.md",
+        "gen-01-standby-diesel-generator.md",
+        "gen-01-standby-diesel-generator.md",
+        "gen-01-standby-diesel-generator.md"
+      ]
+    },
+    {
+      "id": "q37",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "hpu-03-hydraulic-power-unit.md",
+        "hpu-03-hydraulic-power-unit.md",
+        "hpu-03-hydraulic-power-unit.md",
+        "hpu-03-hydraulic-power-unit.md"
+      ]
+    },
+    {
+      "id": "q38",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "hpu-03-hydraulic-power-unit.md",
+        "hpu-03-hydraulic-power-unit.md",
+        "hpu-03-hydraulic-power-unit.md",
+        "vibration-analysis-handbook.md"
+      ]
+    },
+    {
+      "id": "q39",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 0.0,
+      "top": [
+        "hpu-03-hydraulic-power-unit.md",
+        "hpu-03-hydraulic-power-unit.md",
+        "hpu-03-hydraulic-power-unit.md",
+        "plant-energy-control-program.md"
+      ]
+    },
+    {
+      "id": "q40",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "hydraulic-systems-safety.md",
+        "hpu-03-hydraulic-power-unit.md",
+        "hydraulic-systems-safety.md",
+        "hydraulic-systems-safety.md"
+      ]
+    },
+    {
+      "id": "q41",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "hydraulic-systems-safety.md",
+        "compressed-air-system-guide.md",
+        "hydraulic-systems-safety.md",
+        "compressed-air-system-guide.md"
+      ]
+    },
+    {
+      "id": "q42",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "hydraulic-systems-safety.md",
+        "hydraulic-systems-safety.md",
+        "hydraulic-systems-safety.md",
+        "hydraulic-systems-safety.md"
+      ]
+    },
+    {
+      "id": "q43",
+      "hit": false,
+      "rr": 0.0,
+      "fact_recall": 0.0,
+      "top": [
+        "bearing-lubrication-practice.md",
+        "bearing-lubrication-practice.md",
+        "bearing-lubrication-practice.md",
+        "cnc-05-machining-center.md"
+      ]
+    },
+    {
+      "id": "q44",
+      "hit": false,
+      "rr": 0.0,
+      "fact_recall": 0.0,
+      "top": [
+        "prs-07-hydraulic-press.md",
+        "cnv-04-conveyor-drive.md",
+        "cnv-04-conveyor-drive.md",
+        "prs-07-hydraulic-press.md"
+      ]
+    },
+    {
+      "id": "q45",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "plant-energy-control-program.md",
+        "plant-energy-control-program.md",
+        "plant-energy-control-program.md",
+        "plant-energy-control-program.md"
+      ]
+    },
+    {
+      "id": "q46",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "pmp-11-coolant-pump.md",
+        "pmp-11-coolant-pump.md",
+        "pmp-11-coolant-pump.md",
+        "pmp-11-coolant-pump.md"
+      ]
+    },
+    {
+      "id": "q47",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "pmp-11-coolant-pump.md",
+        "pmp-11-coolant-pump.md",
+        "pmp-11-coolant-pump.md",
+        "pmp-11-coolant-pump.md"
+      ]
+    },
+    {
+      "id": "q48",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "prs-07-hydraulic-press.md",
+        "prs-07-hydraulic-press.md",
+        "prs-07-hydraulic-press.md",
+        "plant-energy-control-program.md"
+      ]
+    },
+    {
+      "id": "q49",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "prs-07-hydraulic-press.md",
+        "prs-07-hydraulic-press.md",
+        "prs-07-hydraulic-press.md",
+        "thermography-inspection-procedure.md"
+      ]
+    },
+    {
+      "id": "q50",
+      "hit": true,
+      "rr": 1.0,
+      "fact_recall": 1.0,
+      "top": [
+        "rbt-09-robotic-welding-cell.md",
+        "rbt-09-robotic-welding-cell.md",
+        "rbt-09-robotic-welding-cell.md",
+        "rbt-09-robotic-welding-cell.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{"id": "q01", "question": "What does alarm A-401 on the paint shop air handler mean?", "source": "ahu-06-air-handling-unit.md", "facts": ["supply fan failure"], "agent": "retriever", "asset_id": "AHU-06"}
+{"id": "q02", "question": "How long do I wait after opening the AHU-06 VFD before testing dead?", "source": "ahu-06-air-handling-unit.md", "facts": ["10 minutes"], "agent": "retriever", "asset_id": "AHU-06"}
+{"id": "q03", "question": "What is the supply air temperature setpoint for AHU-06?", "source": "ahu-06-air-handling-unit.md", "facts": ["22 C"], "agent": "retriever", "asset_id": "AHU-06"}
+{"id": "q04", "question": "At what bearing temperature should we shut down after greasing?", "source": "bearing-lubrication-practice.md", "facts": ["90 C"], "agent": "retriever"}
+{"id": "q05", "question": "What frequency should the ultrasonic receiver use for ultrasound-assisted greasing?", "source": "bearing-lubrication-practice.md", "facts": ["40 kHz"], "agent": "retriever"}
+{"id": "q06", "question": "How do I pick the right grease gun?", "source": "bearing-lubrication-practice.md", "facts": ["color-coded"], "agent": "retriever"}
+{"id": "q07", "question": "Who is allowed to start or adjust the steam boiler BLR-01?", "source": "blr-01-steam-boiler.md", "facts": ["grade B"], "agent": "retriever", "asset_id": "BLR-01"}
+{"id": "q08", "question": "How is the natural gas supply isolated on BLR-01?", "source": "blr-01-steam-boiler.md", "facts": ["V-BLR01-02", "double-block and bleed"], "agent": "retriever", "asset_id": "BLR-01"}
+{"id": "q09", "question": "What is the part number for the float steam trap on the boiler?", "source": "blr-01-steam-boiler.md", "facts": ["TRP-FT-DN20"], "agent": "retriever", "asset_id": "BLR-01"}
+{"id": "q10", "question": "How long is the pre-lube before the CHL-02 compressor starts?", "source": "chl-02-process-chiller.md", "facts": ["120 s"], "agent": "retriever", "asset_id": "CHL-02"}
+{"id": "q11", "question": "What does chiller alarm A-371 mean and what triggers it?", "source": "chl-02-process-chiller.md", "facts": ["refrigerant leak", "1,000 ppm"], "agent": "retriever", "asset_id": "CHL-02"}
+{"id": "q12", "question": "Part number for the CHL-02 soft starter?", "source": "chl-02-process-chiller.md", "facts": ["ELC-SS-150A"], "agent": "retriever", "asset_id": "CHL-02"}
+{"id": "q13", "question": "Why should CMP-02 discharge temperature not stay below 65 C?", "source": "cmp-02-screw-compressor.md", "facts": ["condensation"], "agent": "retriever", "asset_id": "CMP-02"}
+{"id": "q14", "question": "What's the first step of the CMP-02 lockout procedure?", "source": "cmp-02-screw-compressor.md", "facts": ["utilities supervisor"], "agent": "retriever", "asset_id": "CMP-02"}
+{"id": "q15", "question": "When returning CMP-02 to service, which vent valve gets closed?", "source": "cmp-02-screw-compressor.md", "facts": ["VV-02"], "agent": "retriever", "asset_id": "CMP-02"}
+{"id": "q16", "question": "What tool interface does the CNC-05 spindle use?", "source": "cnc-05-machining-center.md", "facts": ["HSK-A63"], "agent": "retriever", "asset_id": "CNC-05"}
+{"id": "q17", "question": "What is the spindle power rating on CNC-05?", "source": "cnc-05-machining-center.md", "facts": ["35 kW"], "agent": "retriever", "asset_id": "CNC-05"}
+{"id": "q18", "question": "Where is the main electrical disconnect on the machining center?", "source": "cnc-05-machining-center.md", "facts": ["E-CNC05-01"], "agent": "retriever", "asset_id": "CNC-05"}
+{"id": "q19", "question": "Which disconnect isolates the CNV-04 conveyor motor?", "source": "cnv-04-conveyor-drive.md", "facts": ["DS-04"], "agent": "retriever", "asset_id": "CNV-04"}
+{"id": "q20", "question": "Where is the pneumatic isolation valve on the packing hall conveyor?", "source": "cnv-04-conveyor-drive.md", "facts": ["AV-04-01"], "agent": "retriever", "asset_id": "CNV-04"}
+{"id": "q21", "question": "After restoring CNV-04, how long do I run it empty?", "source": "cnv-04-conveyor-drive.md", "facts": ["5 minutes"], "agent": "retriever", "asset_id": "CNV-04"}
+{"id": "q22", "question": "What are the receiver PRVs set to on the compressed air system?", "source": "compressed-air-system-guide.md", "facts": ["10.3 bar"], "agent": "retriever"}
+{"id": "q23", "question": "Header pressure goes above 8 bar and the compressor won't unload. Likely cause?", "source": "compressed-air-system-guide.md", "facts": ["unloader"], "agent": "retriever"}
+{"id": "q24", "question": "What pressure dew point target do the air dryers have?", "source": "compressed-air-system-guide.md", "facts": ["+3 C"], "agent": "retriever"}
+{"id": "q25", "question": "What escape equipment do entrants carry into IDLH confined spaces?", "source": "confined-space-and-hot-work.md", "facts": ["SCBA"], "agent": "retriever"}
+{"id": "q26", "question": "What are the acceptable oxygen limits for confined space entry?", "source": "confined-space-and-hot-work.md", "facts": ["19.5"], "agent": "retriever"}
+{"id": "q27", "question": "How often are gas welding hoses replaced?", "source": "confined-space-and-hot-work.md", "facts": ["5 years"], "agent": "retriever"}
+{"id": "q28", "question": "What duty class is the 10 t overhead crane?", "source": "crn-01-overhead-crane.md", "facts": ["M5"], "agent": "retriever", "asset_id": "CRN-01"}
+{"id": "q29", "question": "How is the 24 V control circuit isolated on CRN-01?", "source": "crn-01-overhead-crane.md", "facts": ["E-CRN01-03", "Q1"], "agent": "retriever", "asset_id": "CRN-01"}
+{"id": "q30", "question": "Main hoist motor rating on the overhead crane?", "source": "crn-01-overhead-crane.md", "facts": ["15 kW"], "agent": "retriever", "asset_id": "CRN-01"}
+{"id": "q31", "question": "How is the arc flash boundary defined?", "source": "electrical-isolation-and-verification.md", "facts": ["1.2 cal/cm2"], "agent": "retriever"}
+{"id": "q32", "question": "When does the two-person rule apply for live electrical work?", "source": "electrical-isolation-and-verification.md", "facts": ["50 V"], "agent": "retriever"}
+{"id": "q33", "question": "How often do voltage test instruments need calibration?", "source": "electrical-isolation-and-verification.md", "facts": ["12 months"], "agent": "retriever"}
+{"id": "q34", "question": "How are the starter batteries isolated on GEN-01?", "source": "gen-01-standby-diesel-generator.md", "facts": ["BI-1"], "agent": "retriever", "asset_id": "GEN-01"}
+{"id": "q35", "question": "The standby generator starts then stops. What should I check?", "source": "gen-01-standby-diesel-generator.md", "facts": ["A-701", "oil pressure"], "agent": "retriever", "asset_id": "GEN-01"}
+{"id": "q36", "question": "Who do I notify before locking out GEN-01?", "source": "gen-01-standby-diesel-generator.md", "facts": ["Facilities Control Room"], "agent": "retriever", "asset_id": "GEN-01"}
+{"id": "q37", "question": "HPU-03 shows A-201 oil temperature high. What's the likely cause?", "source": "hpu-03-hydraulic-power-unit.md", "facts": ["cooling water"], "agent": "retriever", "asset_id": "HPU-03"}
+{"id": "q38", "question": "What does alarm A-214 mean?", "source": "hpu-03-hydraulic-power-unit.md", "facts": ["filter differential"], "agent": "retriever"}
+{"id": "q39", "question": "What is the zero energy check step for HPU-03?", "source": "hpu-03-hydraulic-power-unit.md", "facts": ["HMI-HPU03"], "agent": "retriever", "asset_id": "HPU-03"}
+{"id": "q40", "question": "How do I take a hydraulic oil sample?", "source": "hydraulic-systems-safety.md", "facts": ["minimess"], "agent": "retriever"}
+{"id": "q41", "question": "What is the minimum bend radius for 100R2 hose?", "source": "hydraulic-systems-safety.md", "facts": ["6 x inside diameter"], "agent": "retriever"}
+{"id": "q42", "question": "What filtration does the off-line kidney loop use?", "source": "hydraulic-systems-safety.md", "facts": ["3 micron"], "agent": "retriever"}
+{"id": "q43", "question": "How long is the coast-down time for the line 3 press flywheel?", "source": "plant-energy-control-program.md", "facts": ["6 min"], "agent": "retriever"}
+{"id": "q44", "question": "How often do authorized employees recertify for LOTO?", "source": "plant-energy-control-program.md", "facts": ["36 months"], "agent": "retriever"}
+{"id": "q45", "question": "What tag strength is required for lockout tags?", "source": "plant-energy-control-program.md", "facts": ["50 lb"], "agent": "retriever"}
+{"id": "q46", "question": "Walk me through LOTO for PMP-11", "source": "pmp-11-coolant-pump.md", "facts": ["DS-11"], "agent": "retriever", "asset_id": "PMP-11"}
+{"id": "q47", "question": "Which valve opens first when restoring PMP-11 to service?", "source": "pmp-11-coolant-pump.md", "facts": ["GV-11-S"], "agent": "retriever", "asset_id": "PMP-11"}
+{"id": "q48", "question": "Where is the group lock box for the line 7 press?", "source": "prs-07-hydraulic-press.md", "facts": ["GLB-07"], "agent": "retriever", "asset_id": "PRS-07"}
+{"id": "q49", "question": "What oil temperature is an alarm on PRS-07?", "source": "prs-07-hydraulic-press.md", "facts": ["65 C"], "agent": "retriever", "asset_id": "PRS-07"}
+{"id": "q50", "question": "RBT-09 throws A-522. What does that mean?", "source": "rbt-09-robotic-welding-cell.md", "facts": ["wire feed"], "agent": "retriever", "asset_id": "RBT-09"}

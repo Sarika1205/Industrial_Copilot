@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.chroma/
+.state/
+data/telemetry/readings.csv
+.DS_Store
+
+node_modules/
+web/dist/
+eval/results/*.json
+!eval/results/latest.json

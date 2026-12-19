@@ -28,7 +28,7 @@ def test_round_trip_preserves_fields():
     assert stored.priority == "P1"
     assert stored.loto_required is False
     assert stored.evidence == ["[press.md § Relief valve]"]
-    assert stored.status == "open"
+    assert stored.status == "submitted"
 
 
 def test_list_filters_by_asset_newest_first():

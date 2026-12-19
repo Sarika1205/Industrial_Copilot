@@ -43,10 +43,15 @@ class TicketDraft(BaseModel):
     evidence: list[str] = Field(default_factory=list)
 
 
+TicketStatus = Literal["submitted", "approved", "rejected", "assigned", "in_progress", "done"]
+
+
 class Ticket(TicketDraft):
     id: str                 # e.g. "WO-1042"
     created_at: str
-    status: Literal["open", "closed"] = "open"
+    status: TicketStatus = "submitted"
+    assignee: str | None = None
+    created_by: str = "copilot"
 
 
 class CopilotState(TypedDict, total=False):

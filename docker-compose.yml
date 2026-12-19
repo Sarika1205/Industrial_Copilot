@@ -6,7 +6,7 @@
 services:
   api:
     build: .
-    image: fieldnote-api:latest
+    image: industrial-copilot-api:latest
     environment:
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
@@ -27,6 +27,7 @@ services:
     volumes:
       - chroma:/app/.chroma
       - state:/app/.state
+      - manuals:/app/data/manuals
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
       interval: 15s
@@ -36,7 +37,7 @@ services:
 
   web:
     build: ./web
-    image: fieldnote-web:latest
+    image: industrial-copilot-web:latest
     depends_on:
       api:
         condition: service_healthy
@@ -46,3 +47,4 @@ services:
 volumes:
   chroma:
   state:
+  manuals:

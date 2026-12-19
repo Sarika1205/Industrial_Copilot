@@ -1,4 +1,4 @@
-# Fieldnote
+# Industrial Copilot
 
 A maintenance copilot for the plant floor. Ask it how to lock out a pump, why a press is running hot, or what alarm A-214 means; it answers from the plant's own manuals, reads the sensor history, and drafts a work order that a person approves before anything is filed.
 
@@ -31,6 +31,26 @@ A 3B model skips obvious tool calls often enough to matter, so the first call ea
 
 Guardrails (`copilot/guardrails.py`) are deliberately boring regexes: requests to defeat interlocks or skip lockout are refused before the model sees them, off-topic chat is turned away, asset ids are normalised (`prs07` → `PRS-07`), and if the model drops its citations they are put back from the search results.
 
+## Accounts and work orders
+
+Three roles, local accounts (PBKDF2 hashes, signed bearer tokens, 12 h expiry):
+
+| Role | Can do |
+|---|---|
+| Technician | Ask the copilot, submit drafted work orders, start and close jobs assigned to them, add notes |
+| Supervisor | See every work order, approve or reject, assign to a technician |
+| Admin | Everything above, plus users, assets and the manual library |
+
+Work orders move `submitted → approved → assigned → in_progress → done` (or `rejected`). Each transition is checked against the role and written to an audit trail with who and when. Technicians only see orders they raised or were assigned.
+
+Demo logins are seeded on first start: `admin / admin123`, `supervisor / super123`, `tech / tech123`. Change them, and set `IC_SECRET_KEY`, before using this anywhere real.
+
+## Manual library and assets
+
+Admins upload PDF, Markdown or text manuals from the Library page and optionally tie each one to an asset. PDFs are converted page by page, indexed in the background, and searchable as soon as the status shows `indexed`. Uploading a file with the same name replaces the previous revision's chunks. Uploaded files live in a Docker volume, so they survive rebuilds.
+
+The asset register starts from the demo plant and is editable by admins. Assets without a telemetry feed show `no data` and still get manual search and work orders.
+
 ## Quickstart
 
 Ollama runs on the host, so the GPU driver stays out of the containers:
@@ -40,7 +60,7 @@ ollama pull llama3.2:3b
 docker compose up --build
 ```
 
-- UI: http://localhost:3000
+- UI: http://localhost:3000 (sign in with one of the demo accounts below)
 - API docs: http://localhost:8000/docs
 - MCP (streamable HTTP): http://localhost:8765/mcp
 
@@ -137,6 +157,8 @@ copilot/
     anomaly.py     Isolation Forest per asset
     tickets.py     SQLite work orders
 web/               React + Vite front end, served by nginx in production
+copilot/auth.py    local accounts, roles, tokens
+copilot/library.py manual uploads and the asset register
 scripts/           telemetry generator, manual indexer
 data/              manuals and generated telemetry
 eval/              question set, runner, latest results

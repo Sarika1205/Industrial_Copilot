@@ -20,13 +20,13 @@ RUN pip install -r requirements.txt
 # Bake the embedding model into the image so the container never needs the internet.
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
 
-RUN useradd --create-home --uid 1000 fieldnote \
+RUN useradd --create-home --uid 1000 copilot \
     && mkdir -p /app/.chroma /app/.state \
-    && chown -R fieldnote:fieldnote /app /opt/hf
+    && chown -R copilot:copilot /app /opt/hf
 
-COPY --chown=fieldnote:fieldnote . .
+COPY --chown=copilot:copilot . .
 
-USER fieldnote
+USER copilot
 EXPOSE 8000 8765
 
 # compose overrides this to also start the MCP server.

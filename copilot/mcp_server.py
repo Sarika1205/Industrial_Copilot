@@ -15,7 +15,7 @@ from copilot import guardrails
 from copilot.state import TicketDraft
 from copilot.tools import anomaly, manuals, tickets
 
-mcp = FastMCP("fieldnote")
+mcp = FastMCP("industrial-copilot")
 
 
 @mcp.tool()

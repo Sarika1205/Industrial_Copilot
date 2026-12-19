@@ -1,137 +1,62 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import PlantFloor from "./components/PlantFloor.jsx";
-import ChatPanel from "./components/ChatPanel.jsx";
-import InstrumentPanel from "./components/InstrumentPanel.jsx";
-import TicketLog from "./components/TicketLog.jsx";
-import { decide, getAssets, sendChat } from "./api.js";
+import React, { useCallback, useEffect, useState } from "react";
+import { api } from "./api.js";
+import { useAuth } from "./auth.js";
+import AssetSidebar from "./components/AssetSidebar.jsx";
+import AssetView from "./components/AssetView.jsx";
+import CopilotPanel from "./components/CopilotPanel.jsx";
+import Library from "./components/Library.jsx";
+import Login from "./components/Login.jsx";
+import TopBar from "./components/TopBar.jsx";
+import Users from "./components/Users.jsx";
+import WorkOrders from "./components/WorkOrders.jsx";
 
-const newThread = () => crypto.randomUUID().replace(/-/g, "");
-
-export default function App() {
+function Shell() {
+  const { user } = useAuth();
+  const [view, setView] = useState("assets");
   const [assets, setAssets] = useState([]);
-  const [selected, setSelected] = useState(null);
-  const [view, setView] = useState("desk");
-  const [threadId, setThreadId] = useState(newThread);
-  const [messages, setMessages] = useState([]);
-  const [pending, setPending] = useState(null);
-  const [filed, setFiled] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const [offline, setOffline] = useState(false);
-  const [ticketTick, setTicketTick] = useState(0);
-  const timer = useRef(null);
+  const [selectedId, setSelectedId] = useState(null);
+  const [copilotOpen, setCopilotOpen] = useState(true);
+  const [seed, setSeed] = useState(null);
 
-  const refreshAssets = useCallback(async () => {
-    try {
-      const list = await getAssets();
-      setAssets(list);
-      setSelected((cur) => cur ?? list[0]?.id ?? null);
-      setOffline(false);
-    } catch {
-      setOffline(true);
-    }
-  }, []);
+  const loadAssets = useCallback(() => api.assets().then((a) => {
+    setAssets(a);
+    setSelectedId((id) => id || a[0]?.id || null);
+  }).catch(() => {}), []);
 
   useEffect(() => {
-    refreshAssets();
-    timer.current = setInterval(refreshAssets, 20000);
-    return () => clearInterval(timer.current);
-  }, [refreshAssets]);
+    loadAssets();
+    const t = setInterval(loadAssets, 30000);
+    return () => clearInterval(t);
+  }, [loadAssets]);
 
-  const absorb = (res) => {
-    setMessages((m) => [
-      ...m,
-      {
-        role: "assistant",
-        text: res.reply ?? "",
-        trace: res.tool_trace ?? [],
-        agent: res.agent ?? null,
-      },
-    ]);
-    setPending(res.pending_ticket ?? null);
-    if (res.ticket) {
-      setFiled(res.ticket);
-      setTicketTick((t) => t + 1);
-      refreshAssets();
-    }
+  const asset = assets.find((a) => a.id === selectedId);
+  const ask = (text) => {
+    setSeed({ text, id: Date.now() });
+    setCopilotOpen(true);
   };
-
-  const send = async (text) => {
-    if (!text.trim() || busy) return;
-    setFiled(null);
-    setMessages((m) => [...m, { role: "user", text }]);
-    setBusy(true);
-    try {
-      absorb(await sendChat(threadId, text));
-    } catch (err) {
-      setMessages((m) => [
-        ...m,
-        { role: "assistant", text: `The copilot service did not answer (${err.message}).`, trace: [] },
-      ]);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const resolve = async (approve, edits) => {
-    setBusy(true);
-    try {
-      const res = await decide(threadId, approve, edits);
-      setPending(null);
-      absorb(res);
-    } catch (err) {
-      setMessages((m) => [
-        ...m,
-        { role: "assistant", text: `Decision failed (${err.message}).`, trace: [] },
-      ]);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const reset = () => {
-    setThreadId(newThread());
-    setMessages([]);
-    setPending(null);
-    setFiled(null);
-  };
+  const adminOnly = user.role === "admin";
 
   return (
     <div className="shell">
-      <PlantFloor
-        assets={assets}
-        selected={selected}
-        onSelect={setSelected}
-        threadId={threadId}
-        onReset={reset}
-      />
-      <main className="main">
-        <header className="topbar">
-          <nav className="tabs">
-            <button className={view === "desk" ? "on" : ""} onClick={() => setView("desk")}>
-              Desk
-            </button>
-            <button className={view === "tickets" ? "on" : ""} onClick={() => setView("tickets")}>
-              Work orders
-            </button>
-          </nav>
-          {offline && <span className="offline">API unreachable</span>}
-        </header>
-        {view === "desk" ? (
-          <div className="desk">
-            <ChatPanel
-              messages={messages}
-              pending={pending}
-              filed={filed}
-              busy={busy}
-              onSend={send}
-              onDecide={resolve}
-            />
-            <InstrumentPanel assetId={selected} assets={assets} />
-          </div>
-        ) : (
-          <TicketLog refreshKey={ticketTick} />
+      <TopBar view={view} onView={setView} copilotOpen={copilotOpen} onToggleCopilot={() => setCopilotOpen(!copilotOpen)} />
+      <div className="main">
+        {view === "assets" && (
+          <AssetSidebar assets={assets} selected={selectedId} onSelect={setSelectedId} onAdded={(id) => { loadAssets(); setSelectedId(id); }} />
         )}
-      </main>
+        <main className="content">
+          {view === "assets" && (asset ? <AssetView key={asset.id} asset={asset} onAsk={ask} /> : <div className="page muted">Select an asset.</div>)}
+          {view === "orders" && <WorkOrders />}
+          {view === "library" && adminOnly && <Library assets={assets} />}
+          {view === "users" && adminOnly && <Users />}
+        </main>
+        {copilotOpen && <CopilotPanel asset={asset} seed={seed} />}
+      </div>
     </div>
   );
+}
+
+export default function App() {
+  const { user, loading } = useAuth();
+  if (loading) return null;
+  return user ? <Shell /> : <Login />;
 }

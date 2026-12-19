@@ -117,7 +117,7 @@ def triage(state: CopilotState) -> dict:
     report = state.get("last_anomaly") or {}
     signal = report.get("worst_signal", "none")
     if signal != "none" and not _called(turn, "search_manuals"):
-        query = prompts.TROUBLESHOOT_QUERY.format(asset=asset, signal=SIGNAL_WORDS[signal])
+        query = prompts.TROUBLESHOOT_QUERY.format(asset=asset, signal=SIGNAL_WORDS.get(signal, signal.replace("_", " ")))
         return {"messages": [_forced_call("search_manuals", {"query": query, "asset_id": asset})]}
 
     llm = get_llm()
@@ -149,7 +149,7 @@ def _draft_from(report: dict, analysis: str, turn: list[AnyMessage]) -> dict:
     share = report["flagged_count"] / report["window"]
     return {
         "asset_id": report["asset_id"],
-        "title": f"{report['asset_id']}: {SIGNAL_WORDS.get(report['worst_signal'], 'signal')} out of normal band",
+        "title": f"{report['asset_id']}: {SIGNAL_WORDS.get(report['worst_signal'], report['worst_signal'].replace('_', ' '))} out of normal band",
         "priority": "P1" if share >= 0.5 else "P2",
         "description": analysis.strip()[:1200],
         "loto_required": True,
@@ -305,3 +305,31 @@ def decide(thread_id: str, approve: bool, edits: dict | None = None) -> dict:
     cfg = {"configurable": {"thread_id": thread_id}}
     get_graph().invoke(Command(resume={"approve": approve, "edits": edits}), cfg)
     return _summarise(thread_id)
+
+
+_STATUS = {
+    "search_manuals": "Searching manuals",
+    "detect_anomaly": "Checking telemetry",
+    "create_ticket": "Drafting work order",
+}
+_ANSWER_NODES = {"retriever", "triage"}
+
+
+def chat_stream(thread_id: str, text: str):
+    """Yield events while the graph runs: status lines, answer tokens, then the
+    same summary chat() returns. Tokens from the router are not shown."""
+    cfg = {"configurable": {"thread_id": thread_id}}
+    for mode, payload in get_graph().stream(
+        {"messages": [HumanMessage(text)]}, cfg, stream_mode=["messages", "updates"]
+    ):
+        if mode == "messages":
+            chunk, meta = payload
+            if meta.get("langgraph_node") in _ANSWER_NODES and isinstance(chunk.content, str) and chunk.content:
+                yield {"type": "token", "text": chunk.content}
+        else:
+            for update in payload.values():
+                for msg in (update or {}).get("messages", []) if isinstance(update, dict) else []:
+                    for call in getattr(msg, "tool_calls", None) or []:
+                        if call["name"] in _STATUS:
+                            yield {"type": "status", "text": _STATUS[call["name"]]}
+    yield {"type": "done", **_summarise(thread_id)}

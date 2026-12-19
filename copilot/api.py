@@ -2,15 +2,16 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from contextlib import asynccontextmanager
 
-from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import auth, graph, library
+from . import auth, graph, integrations, library
 from .auth import User, current_user, require
-from .config import ASSETS, ROOT
+from .config import ROOT
 from .tools import anomaly, tickets
 
 log = logging.getLogger("industrial_copilot.api")
@@ -45,6 +46,46 @@ class NewAsset(BaseModel):
     type: str = ""
 
 
+class Sensor(BaseModel):
+    key: str = Field(min_length=1, max_length=60)
+    name: str = Field(min_length=1, max_length=60)
+    unit: str = ""
+    lo: float
+    hi: float
+
+
+class Mapping(BaseModel):
+    tag: str
+    asset_id: str
+    sensor: str
+
+
+class IntegrationBody(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    kind: str
+    config: dict = {}
+    mapping: list[Mapping] = []
+    enabled: bool = True
+
+
+class IntegrationPatch(BaseModel):
+    name: str | None = None
+    config: dict | None = None
+    mapping: list[Mapping] | None = None
+    enabled: bool | None = None
+
+
+class IngestReading(BaseModel):
+    ts: str | None = None
+    asset_id: str
+    sensor: str
+    value: float
+
+
+class IngestBody(BaseModel):
+    readings: list[IngestReading]
+
+
 class TicketPatch(BaseModel):
     status: str | None = None
     assignee: str | None = None
@@ -55,13 +96,15 @@ class TicketPatch(BaseModel):
 async def lifespan(_: FastAPI):
     auth.seed()
     try:
-        anomaly.detect(next(iter(ASSETS)), window=32)
+        integrations.start_all()
     except Exception:
-        log.exception("anomaly model warm-up failed; first request will pay for it")
+        log.exception("could not start integrations")
     yield
 
 
 app = FastAPI(title="Industrial Copilot", version="0.4.0", lifespan=lifespan)
+from .streaming import router as _stream_router  # noqa: E402
+app.include_router(_stream_router)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
@@ -97,8 +140,6 @@ def add_user(req: NewUser, _: User = Depends(require("admin"))) -> dict:
 
 
 def _status(asset_id: str) -> str:
-    if asset_id not in ASSETS:
-        return "no_data"
     try:
         return anomaly.status(asset_id)
     except Exception:
@@ -119,22 +160,75 @@ def add_asset(req: NewAsset, _: User = Depends(require("admin"))) -> dict:
         raise HTTPException(409, str(exc))
 
 
-def _telemetry_asset(asset_id: str) -> str:
-    asset_id = asset_id.upper()
-    if asset_id not in ASSETS:
-        raise HTTPException(404, f"no telemetry connected for {asset_id}")
-    return asset_id
+def _asset(asset_id: str) -> dict:
+    asset = library.get_asset(asset_id)
+    if not asset:
+        raise HTTPException(404, f"unknown asset {asset_id.upper()}")
+    return asset
+
+
+@app.put("/assets/{asset_id}/sensors")
+def put_sensors(asset_id: str, sensors: list[Sensor], _: User = Depends(require("admin"))) -> list[dict]:
+    _asset(asset_id)
+    keys = [s.key for s in sensors]
+    if len(set(keys)) != len(keys):
+        raise HTTPException(422, "sensor keys must be unique")
+    return library.set_sensors(asset_id, [s.model_dump() for s in sensors])
 
 
 @app.get("/assets/{asset_id}/bands")
 def bands(asset_id: str, _: User = Depends(current_user)) -> dict:
-    return anomaly._models()[_telemetry_asset(asset_id)]["band"]
+    return {s["key"]: [s["lo"], s["hi"]] for s in _asset(asset_id)["sensors"]}
 
 
 @app.get("/telemetry/{asset_id}")
 def telemetry(asset_id: str, n: int = 288, _: User = Depends(current_user)) -> list[dict]:
-    df = anomaly.recent(_telemetry_asset(asset_id), n=max(1, min(n, 5000)))
+    asset = _asset(asset_id)
+    df = anomaly.recent(asset["id"], n=max(1, min(n, 5000)))
+    if df.empty:
+        raise HTTPException(404, f"no telemetry connected for {asset['id']}")
     return df.assign(ts=df["ts"].astype(str)).to_dict(orient="records")
+
+
+@app.get("/integrations")
+def get_integrations(_: User = Depends(require("admin"))) -> list[dict]:
+    return integrations.list_all()
+
+
+@app.post("/integrations", status_code=201)
+def add_integration(req: IntegrationBody, _: User = Depends(require("admin"))) -> dict:
+    try:
+        return integrations.create(req.model_dump())
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@app.put("/integrations/{iid}")
+def put_integration(iid: str, req: IntegrationPatch, _: User = Depends(require("admin"))) -> dict:
+    try:
+        return integrations.update(iid, req.model_dump(exclude_none=True))
+    except KeyError:
+        raise HTTPException(404, f"no integration {iid}")
+
+
+@app.delete("/integrations/{iid}", status_code=204)
+def del_integration(iid: str, _: User = Depends(require("admin"))) -> None:
+    integrations.delete(iid)
+
+
+@app.post("/integrations/{iid}/test")
+def test_integration(iid: str, _: User = Depends(require("admin"))) -> dict:
+    try:
+        return integrations.test(iid)
+    except KeyError:
+        raise HTTPException(404, f"no integration {iid}")
+
+
+@app.post("/ingest")
+def ingest(req: IngestBody, x_ingest_key: str = Header("")) -> dict:
+    if x_ingest_key != os.getenv("IC_INGEST_KEY", "change-me"):
+        raise HTTPException(401, "bad ingest key")
+    return {"accepted": integrations.ingest([r.model_dump() for r in req.readings])}
 
 
 def _thread(user: User, thread_id: str) -> str:

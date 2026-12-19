@@ -3,11 +3,7 @@ import { Brush, ComposedChart, Line, ReferenceArea, ReferenceLine, ResponsiveCon
 
 export const COLORS = { line: "#1F5FA8", band: "#0E8C8C", alarm: "#C62828", muted: "#5B6B7D", grid: "#E6EAEE" };
 
-export const SIGNALS = [
-  { key: "temperature_c", label: "Temperature", unit: "°C", short: "temperature" },
-  { key: "pressure_bar", label: "Pressure", unit: "bar", short: "pressure" },
-  { key: "vibration_mm_s", label: "Vibration", unit: "mm/s", short: "vibration" },
-];
+export const sigOf = (s) => ({ key: s.key, label: s.name, unit: s.unit || "", short: s.name.toLowerCase(), band: [s.lo, s.hi] });
 
 export const alarmLimit = (band) => band[1] * 1.15;
 export const toRows = (data, key) => data.map((d) => ({ t: new Date(d.ts).getTime(), v: d[key], f: d.flag ? d[key] : null, flag: d.flag }));
@@ -44,7 +40,7 @@ function SignalTooltip({ active, payload, sig, band }) {
   return (
     <div className="tip">
       <div className="muted">{new Date(r.t).toLocaleString()}</div>
-      <div className="mono strong">{r.v.toFixed(2)} {sig.unit}</div>
+      <div className="mono strong">{r.v != null ? r.v.toFixed(2) : "-"} {sig.unit}</div>
       {note && <div className="alarm-text">{note}</div>}
     </div>
   );
@@ -73,8 +69,9 @@ export function SignalPlot({ sig, rows, band, height = 190, brush = false }) {
   );
 }
 
-export default function SignalChart({ sig, data, band, assetId, onOpen, onAsk }) {
+export default function SignalChart({ sig, data, assetId, onOpen, onAsk }) {
   const rows = toRows(data, sig.key);
+  const band = sig.band;
   return (
     <section className="panel chart-panel">
       <div className="panel-head">

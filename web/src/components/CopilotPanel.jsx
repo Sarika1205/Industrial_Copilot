@@ -33,9 +33,25 @@ export default function CopilotPanel({ asset, seed }) {
     setMsgs((m) => [...m, { role: "user", text, ctx: asset && useContext ? asset.id : "" }]);
     setInput("");
     setBusy(true);
+    const full = ctx + text;
+    const patchLast = (fn) => setMsgs((m) => m.map((x, i) => (i === m.length - 1 ? fn(x) : x)));
+    setMsgs((m) => [...m, { role: "copilot", text: "", status: "", streaming: true, citations: [], trace: [] }]);
     try {
-      addReply(await api.chat(thread, ctx + text));
+      let res;
+      try {
+        res = await api.chatStream(thread, full, {
+          onStatus: (t) => patchLast((x) => ({ ...x, status: t })),
+          onToken: (t) => patchLast((x) => ({ ...x, text: x.text + t })),
+        });
+      } catch (err) {
+        if (err.status === 401) throw err;
+        patchLast((x) => ({ ...x, text: "", status: "" }));
+        res = await api.chat(thread, full);
+      }
+      setMsgs((m) => m.slice(0, -1));
+      addReply(res);
     } catch (e) {
+      setMsgs((m) => m.filter((x) => !x.streaming));
       fail(e);
     } finally {
       setBusy(false);
@@ -70,6 +86,7 @@ export default function CopilotPanel({ asset, seed }) {
             <div className="msg-label">
               {m.role === "user" ? `${user.name}${m.ctx ? ` · ${m.ctx}` : ""}` : m.role === "error" ? "System" : `Copilot · ${cap(m.agent)}`}
             </div>
+            {m.streaming && m.status && <div className="muted small">{m.status}</div>}
             <div className="msg-text">{m.text}</div>
             {m.citations?.length > 0 && <div className="cites">{m.citations.map((c, k) => <span key={k} className="cite">{c}</span>)}</div>}
             {m.trace?.length > 0 && <div className="trace">{m.trace.join(" > ")}</div>}
@@ -85,7 +102,7 @@ export default function CopilotPanel({ asset, seed }) {
             )}
           </div>
         ))}
-        {busy && <div className="muted small pad">Working...</div>}
+        {busy && !msgs.some((x) => x.streaming) && <div className="muted small pad">Working...</div>}
         <div ref={end} />
       </div>
       <form className="copilot-input" onSubmit={(e) => { e.preventDefault(); send(); }}>

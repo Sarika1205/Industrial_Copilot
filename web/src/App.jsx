@@ -4,6 +4,7 @@ import { useAuth } from "./auth.js";
 import AssetSidebar from "./components/AssetSidebar.jsx";
 import AssetView from "./components/AssetView.jsx";
 import CopilotPanel from "./components/CopilotPanel.jsx";
+import Integrations from "./components/Integrations.jsx";
 import Library from "./components/Library.jsx";
 import Login from "./components/Login.jsx";
 import TopBar from "./components/TopBar.jsx";
@@ -44,9 +45,10 @@ function Shell() {
           <AssetSidebar assets={assets} selected={selectedId} onSelect={setSelectedId} onAdded={(id) => { loadAssets(); setSelectedId(id); }} />
         )}
         <main className="content">
-          {view === "assets" && (asset ? <AssetView key={asset.id} asset={asset} onAsk={ask} /> : <div className="page muted">Select an asset.</div>)}
+          {view === "assets" && (asset ? <AssetView key={asset.id} asset={asset} onAsk={ask} onChanged={loadAssets} /> : <div className="page muted">Select an asset.</div>)}
           {view === "orders" && <WorkOrders />}
           {view === "library" && adminOnly && <Library assets={assets} />}
+          {view === "integrations" && adminOnly && <Integrations assets={assets} />}
           {view === "users" && adminOnly && <Users />}
         </main>
         {copilotOpen && <CopilotPanel asset={asset} seed={seed} />}

@@ -51,6 +51,21 @@ Admins upload PDF, Markdown or text manuals from the Library page and optionally
 
 The asset register starts from the demo plant and is editable by admins. Assets without a telemetry feed show `no data` and still get manual search and work orders.
 
+## Sensors and integrations
+
+Every asset has its own sensor list (key, name, unit, normal range), edited by an admin from the asset page. Readings are stored long-form (`ts, asset, sensor, value`), so a food plant can track humidity and a pharma line can track differential pressure without code changes. The anomaly model for an asset trains itself once it has 200 readings and retrains when its sensor list changes.
+
+Data gets in through the Integrations page:
+
+| Kind | How it works |
+|---|---|
+| OPC UA | Polls node ids from the PLC or SCADA server at a set interval |
+| MQTT | Subscribes to a topic prefix; payload is a number or `{"value": ...}` |
+| HTTP | Historians or scripts `POST /api/ingest` with an `X-Ingest-Key` header |
+| Simulator | Generates plausible values for mapped sensors, for demos and commissioning |
+
+Each integration maps source tags (`ns=2;s=PLC7.Oil.Temp`, `line7/press/oil_temp`) to an asset and sensor. Connections are read-only and stay on the plant network.
+
 ## Quickstart
 
 Ollama runs on the host, so the GPU driver stays out of the containers:
@@ -167,8 +182,8 @@ tests/
 
 ## Known limitations
 
-- Llama 3.2 3B is fast on a CPU but sometimes pads an answer or cites a second, less relevant section. Swapping `OLLAMA_MODEL` for an 8B model improves answers at roughly three times the latency.
-- Telemetry is synthetic and loaded from CSV. A real deployment would read from the historian (OPC UA, PI) and retrain on a schedule.
+- Answers stream token by token, so the first words appear in a second or two, but on a CPU the full answer still takes 20-40 s. Llama 3.2 3B sometimes pads an answer or cites a second, less relevant section. Swapping `OLLAMA_MODEL` for an 8B model improves answers at roughly three times the latency.
+- The four demo assets run on synthetic CSV history; anything connected through an integration is real.
 - Work orders live in SQLite. Pushing them to an actual CMMS is the obvious next step, and the MCP server is the intended seam for it.
 - The guardrails are a backstop, not a safety system. The lockout procedure on the wall is still the authority.
 

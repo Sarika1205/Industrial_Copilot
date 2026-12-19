@@ -7,7 +7,7 @@ export default function TopBar({ view, onView, copilotOpen, onToggleCopilot }) {
   const tabs = [
     ["assets", "Assets"],
     ["orders", "Work orders"],
-    ...(user.role === "admin" ? [["library", "Library"], ["users", "Users"]] : []),
+    ...(user.role === "admin" ? [["library", "Library"], ["integrations", "Integrations"], ["users", "Users"]] : []),
   ];
   return (
     <header className="topbar">

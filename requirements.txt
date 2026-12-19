@@ -16,3 +16,6 @@ pydantic>=2.8
 pytest>=8.3
 pypdf>=4.2
 python-multipart>=0.0.9
+
+paho-mqtt>=2.0
+asyncua>=1.1

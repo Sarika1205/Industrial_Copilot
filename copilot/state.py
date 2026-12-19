@@ -19,9 +19,7 @@ class ManualHit(BaseModel):
 class Reading(BaseModel):
     ts: str
     asset_id: str
-    temperature_c: float
-    pressure_bar: float
-    vibration_mm_s: float
+    values: dict[str, float]
 
 
 class AnomalyReport(BaseModel):
@@ -30,7 +28,7 @@ class AnomalyReport(BaseModel):
     flagged_count: int = 0            # before any trimming for the LLM
     flagged: list[Reading]
     scores: list[float]               # one per flagged reading; more negative = stranger
-    worst_signal: Literal["temperature_c", "pressure_bar", "vibration_mm_s", "none"]
+    worst_signal: str
     summary: str                      # one plain-English line
 
 

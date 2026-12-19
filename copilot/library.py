@@ -92,13 +92,47 @@ def _mtime(path: Path) -> str:
     return datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
 
 
+_NAMES = [("temperature_c", "Temperature", "C"), ("pressure_bar", "Pressure", "bar"),
+          ("vibration_mm_s", "Vibration", "mm/s")]
+_RANGES = {
+    "PRS-07": [(40, 55), (180, 210), (1.5, 3.5)],
+    "CMP-02": [(70, 90), (7, 9.5), (2, 4.5)],
+    "PMP-11": [(25, 40), (3, 5), (1, 2.8)],
+    "CNV-04": [(30, 50), (0.5, 1.5), (2, 5)],
+}
+
+
+def _default_sensors(asset_id: str) -> list[dict]:
+    return [{"key": k, "name": n, "unit": u, "lo": lo, "hi": hi}
+            for (k, n, u), (lo, hi) in zip(_NAMES, _RANGES.get(asset_id, []))]
+
+
 def assets() -> list[dict]:
     if ASSETS_FILE.exists():
-        return json.loads(ASSETS_FILE.read_text(encoding="utf-8"))
-    seeded = [{"id": k, "name": v, "type": _guess_type(v)} for k, v in
+        items = json.loads(ASSETS_FILE.read_text(encoding="utf-8"))
+        if any("sensors" not in a for a in items):
+            for a in items:
+                a.setdefault("sensors", _default_sensors(a["id"]))
+            _write_assets(items)
+        return items
+    seeded = [{"id": k, "name": v, "type": _guess_type(v), "sensors": _default_sensors(k)} for k, v in
               {**config.ASSETS, **config.OTHER_EQUIPMENT}.items()]
     _write_assets(seeded)
     return seeded
+
+
+def get_asset(asset_id: str) -> dict | None:
+    return next((a for a in assets() if a["id"] == asset_id.upper()), None)
+
+
+def set_sensors(asset_id: str, sensors: list[dict]) -> list[dict]:
+    items = assets()
+    asset = next((a for a in items if a["id"] == asset_id.upper()), None)
+    if asset is None:
+        raise KeyError(asset_id)
+    asset["sensors"] = [{k: s[k] for k in ("key", "name", "unit", "lo", "hi")} for s in sensors]
+    _write_assets(items)
+    return asset["sensors"]
 
 
 def add_asset(asset_id: str, name: str, type_: str) -> dict:
@@ -106,7 +140,7 @@ def add_asset(asset_id: str, name: str, type_: str) -> dict:
     asset_id = asset_id.upper().strip()
     if any(a["id"] == asset_id for a in items):
         raise ValueError(f"{asset_id} already exists")
-    item = {"id": asset_id, "name": name.strip(), "type": type_.strip() or "General"}
+    item = {"id": asset_id, "name": name.strip(), "type": type_.strip() or "General", "sensors": []}
     _write_assets([*items, item])
     return item
 

@@ -95,9 +95,13 @@ def _asset_of(name: str, text: str) -> str:
     return ""
 
 
-def _load_chunks() -> tuple[list[str], list[str], list[dict]]:
+def _file_chunks(path) -> tuple[list[str], list[str], list[dict]]:
+    return _load_chunks([path])
+
+
+def _load_chunks(paths=None) -> tuple[list[str], list[str], list[dict]]:
     ids, docs, metas = [], [], []
-    for path in sorted(config.MANUALS_DIR.glob("*.md")):
+    for path in paths or sorted(config.MANUALS_DIR.glob("*.md")):
         text = path.read_text(encoding="utf-8")
         asset = _asset_of(path.name, text)
         for heading, crumb, body in _sections(text):
@@ -122,6 +126,33 @@ def ingest(rebuild: bool = False) -> int:
         ids=ids, documents=docs, metadatas=metas, embeddings=_embed(docs)
     )
     return len(ids)
+
+
+def index_file(path, asset_id: str = "") -> int:
+    """(Re)index one manual. Re-uploading a revision replaces the old chunks."""
+    remove(path.name)
+    ids, docs, metas = _file_chunks(path)
+    if asset_id:
+        for m in metas:
+            m["asset_id"] = asset_id
+    for i in range(0, len(docs), 256):
+        _collection().upsert(ids=ids[i:i + 256], documents=docs[i:i + 256],
+                             metadatas=metas[i:i + 256], embeddings=_embed(docs[i:i + 256]))
+    _doc_sections.cache_clear()
+    return len(ids)
+
+
+def remove(source: str) -> None:
+    _collection().delete(where={"source": source})
+
+
+def catalogue() -> dict[str, dict]:
+    """source -> {chunks, asset_id} for everything in the index."""
+    out: dict[str, dict] = {}
+    for meta in _collection().get(include=["metadatas"])["metadatas"]:
+        entry = out.setdefault(meta["source"], {"chunks": 0, "asset_id": meta.get("asset_id", "")})
+        entry["chunks"] += 1
+    return out
 
 
 def _query(col, vec: list[float], k: int, asset_id: str | None):

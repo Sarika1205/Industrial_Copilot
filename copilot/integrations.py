@@ -6,7 +6,6 @@ import json
 import logging
 import random
 import threading
-import time
 import uuid
 from datetime import datetime, timezone
 

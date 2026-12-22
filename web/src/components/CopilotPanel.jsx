@@ -17,7 +17,10 @@ export default function CopilotPanel({ asset, seed }) {
   useEffect(() => {
     if (seed) setInput(seed.text);
   }, [seed]);
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [msgs, busy]);
+  useEffect(() => {
+    // scrollIntoView returns a Promise in current browsers; an effect may only return a clean-up function.
+    end.current?.scrollIntoView({ block: "end" });
+  }, [msgs, busy]);
 
   const addReply = (res) =>
     setMsgs((m) => [

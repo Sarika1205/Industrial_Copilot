@@ -23,7 +23,13 @@ MODEL_PATH = Path(_env("FN_MODEL_PATH", str(ROOT / ".state" / "iforest.joblib"))
 
 OLLAMA_URL = _env("OLLAMA_URL", "http://localhost:11434")
 OLLAMA_MODEL = _env("OLLAMA_MODEL", "llama3.2:3b")
+# Optional hosted model (OpenAI-compatible API). Empty LLM_BASE_URL means use Ollama.
+LLM_BASE_URL = _env("LLM_BASE_URL", "")
+LLM_API_KEY = _env("LLM_API_KEY", "")
+LLM_MODEL = _env("LLM_MODEL", "openai/gpt-oss-120b")
 EMBED_MODEL = _env("FN_EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+# "st" = sentence-transformers (PyTorch); "onnx" = the same model via ONNX Runtime.
+EMBED_BACKEND = _env("FN_EMBED_BACKEND", "st")
 
 COLLECTION = "manuals"
 API_URL = _env("FN_API_URL", "http://localhost:8000")

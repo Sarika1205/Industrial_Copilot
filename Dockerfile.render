@@ -1,0 +1,28 @@
+# Image for the public demo on a small CPU host (Render free tier, 512 MB).
+# No PyTorch: embeddings use the same MiniLM model through ONNX Runtime, and the
+# chat model is a hosted OpenAI-compatible API (LLM_BASE_URL / LLM_API_KEY).
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    FN_EMBED_BACKEND=onnx \
+    FN_DATA_DIR=/app/data \
+    FN_CHROMA_DIR=/app/.chroma \
+    FN_TICKETS_DB=/app/.state/tickets.db \
+    FN_CHECKPOINT_DB=/app/.state/graph.db \
+    FN_MODEL_PATH=/app/.state/iforest.joblib \
+    OMP_NUM_THREADS=1 \
+    MALLOC_ARENA_MAX=2
+
+WORKDIR /app
+COPY requirements-demo.txt .
+RUN pip install -r requirements-demo.txt
+
+RUN useradd --create-home --uid 1000 copilot && mkdir -p /app/.chroma /app/.state && chown -R copilot:copilot /app
+COPY --chown=copilot:copilot . .
+USER copilot
+# Demo data, the search index and the ONNX model are built into the image.
+RUN python scripts/make_telemetry.py && python scripts/ingest_manuals.py --rebuild
+
+EXPOSE 10000
+CMD ["sh", "-c", "uvicorn copilot.api:app --host 0.0.0.0 --port ${PORT:-10000} --proxy-headers --forwarded-allow-ips '*'"]

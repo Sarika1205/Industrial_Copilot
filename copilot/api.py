@@ -195,8 +195,16 @@ def get_integrations(_: User = Depends(require("admin"))) -> list[dict]:
     return integrations.list_all()
 
 
+def _no_outbound_in_demo() -> None:
+    """The public demo shares its admin login, so it must not open connections to
+    hosts a visitor chooses (MQTT brokers, OPC UA servers)."""
+    if os.getenv("IC_PUBLIC_DEMO"):
+        raise HTTPException(403, "Connecting live sensors is turned off in the public demo.")
+
+
 @app.post("/integrations", status_code=201)
 def add_integration(req: IntegrationBody, _: User = Depends(require("admin"))) -> dict:
+    _no_outbound_in_demo()
     try:
         return integrations.create(req.model_dump())
     except ValueError as exc:
@@ -205,6 +213,7 @@ def add_integration(req: IntegrationBody, _: User = Depends(require("admin"))) -
 
 @app.put("/integrations/{iid}")
 def put_integration(iid: str, req: IntegrationPatch, _: User = Depends(require("admin"))) -> dict:
+    _no_outbound_in_demo()
     try:
         return integrations.update(iid, req.model_dump(exclude_none=True))
     except KeyError:
@@ -218,6 +227,7 @@ def del_integration(iid: str, _: User = Depends(require("admin"))) -> None:
 
 @app.post("/integrations/{iid}/test")
 def test_integration(iid: str, _: User = Depends(require("admin"))) -> dict:
+    _no_outbound_in_demo()
     try:
         return integrations.test(iid)
     except KeyError:

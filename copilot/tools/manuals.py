@@ -7,7 +7,6 @@ from functools import lru_cache
 
 import chromadb
 from langchain_core.tools import tool
-from sentence_transformers import SentenceTransformer
 
 from copilot import config
 from copilot.state import ManualHit
@@ -24,7 +23,15 @@ _CODE = re.compile(r"\b(?:[A-Z]{1,4}-)+[A-Z0-9]*\d[A-Z0-9-]*\b")
 
 
 @lru_cache(maxsize=1)
-def _embedder() -> SentenceTransformer:
+def _embedder():
+    if config.EMBED_BACKEND == "onnx":
+        # Same all-MiniLM-L6-v2 weights through ONNX Runtime: no PyTorch, so the
+        # demo fits a small CPU box. Vectors come back L2-normalised.
+        from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
+
+        return ONNXMiniLM_L6_V2()
+    from sentence_transformers import SentenceTransformer
+
     return SentenceTransformer(config.EMBED_MODEL)
 
 
@@ -40,7 +47,10 @@ def _collection():
 
 
 def _embed(texts: list[str]) -> list[list[float]]:
-    return _embedder().encode(texts, normalize_embeddings=True).tolist()
+    model = _embedder()
+    if config.EMBED_BACKEND == "onnx":
+        return [[float(x) for x in v] for v in model(texts)]
+    return model.encode(texts, normalize_embeddings=True).tolist()
 
 
 def _sections(markdown: str) -> list[tuple[str, str, str]]:
